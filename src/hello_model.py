@@ -1,0 +1,19 @@
+from openai import OpenAI
+
+from dotenv import load_dotenv
+import os
+
+load_dotenv()
+
+client = OpenAI(
+    base_url="https://api.deepseek.com",
+    api_key=os.getenv("DEEPSEEK_API_KEY"),
+)
+
+response = client.chat.completions.create(
+    model="deepseek-flash",
+    messages=[
+        {"role": "user", "content": "你好"}
+    ]
+)
+print(response.choices[0].message.content)
